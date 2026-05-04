@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimpleBlog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SimpleBlog</h1>
+        </header>
+        <main class="posts">
+            <!-- Blog posts will be inserted here by JS -->
+        </main>
+    </div>
+    <script>
+        // Sample blog data
+        const blogPosts = [
+            {
+                title: "First Post: Welcome to SimpleBlog",
+                excerpt: "Discover how this simple blog works. It shows post cards with a preview and a 'Read More' button that reveals the full content smoothly.",
+                fullContent: "Discover how this simple blog works. It shows post cards with a preview and a 'Read More' button that reveals the full content smoothly. Built with pure HTML, CSS, and JavaScript. No frameworks needed! You can easily add more posts by modifying the blogPosts array. Each post has a title, short excerpt, and full content. The design is fully responsive for mobile and desktop. Hover effects and smooth transitions make it engaging. Enjoy blogging!"
+            },
+            {
+                title: "Second Post: JavaScript Tips",
+                excerpt: "Learn essential JavaScript concepts for modern web development.",
+                fullContent: "Learn essential JavaScript concepts for modern web development. Start with understanding closures, promises, and async/await. Closures allow functions to access outer scope variables. Promises handle asynchronous operations, and async/await makes code cleaner. Practice with DOM manipulation, event listeners, and array methods like map, filter, reduce. Always optimize for performance and security. Happy coding!"
+            },
+            {
+                title: "Third Post: CSS Grid Mastery",
+                excerpt: "Master CSS Grid for powerful layouts without hassle.",
+                fullContent: "Master CSS Grid for powerful layouts without hassle. CSS Grid is a two-dimensional layout system. Use grid-template-columns and grid-template-rows to define tracks. Place items with grid-column and grid-row. Align with justify-items and align-items. Responsive with minmax and auto-fit. Superior to Flexbox for complex layouts. Experiment in your projects today!"
+            }
+        ];
+
+        // Function to create post card
+        function createPostCard(post) {
+            const postElement = document.createElement('article');
+            postElement.className = 'post-card';
+            postElement.innerHTML = `
+                <h2>${post.title}</h2>
+                <div class="excerpt">${post.excerpt}</div>
+                <div class="full-content" style="display: none;">${post.fullContent}</div>
+                <button class="read-more-btn">Read More</button>
+            `;
+            return postElement;
+        }
+
+        // Render posts
+        function renderPosts() {
+            const postsContainer = document.querySelector('.posts');
+            blogPosts.forEach(post => {
+                const card = createPostCard(post);
+                postsContainer.appendChild(card);
+            });
+
+            // Add event listeners for read more buttons
+            document.querySelectorAll('.read-more-btn').forEach((btn, index) => {
+                btn.addEventListener('click', function() {
+                    const card = this.parentElement;
+                    const excerpt = card.querySelector('.excerpt');
+                    const fullContent = card.querySelector('.full-content');
+                    const btn = card.querySelector('.read-more-btn');
+
+                    if (fullContent.style.display === 'none' || fullContent.style.display === '') {
+                        excerpt.style.display = 'none';
+                        fullContent.style.display = 'block';
+                        btn.textContent = 'Read Less';
+                        btn.classList.add('read-less');
+                    } else {
+                        excerpt.style.display = 'block';
+                        fullContent.style.display = 'none';
+                        btn.textContent = 'Read More';
+                        btn.classList.remove('read-less');
+                    }
+                });
+            });
+        }
+
+        // Initialize when DOM loaded
+        document.addEventListener('DOMContentLoaded', renderPosts);
+    </script>
+</body>
+</html>
